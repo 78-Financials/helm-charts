@@ -44,6 +44,8 @@ probes:
   readiness:
     enable: false
     path: /
+    # When set, runs this command instead of making the HTTP GET.
+    execCommand: []
     initialDelaySeconds: 20
     periodSeconds: 2
     timeoutSeconds: 2

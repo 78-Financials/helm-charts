@@ -11,7 +11,7 @@ type: application
 
 # This is the chart version. Bump it on every change to the chart or its templates.
 # Versions are expected to follow Semantic Versioning (https://semver.org/)
-version: 1.0.0
+version: 1.0.1
 
 # appVersion is deliberately unset: the app version is the image tag (`deployment.tag`),
 # which the app.kubernetes.io/version label uses.

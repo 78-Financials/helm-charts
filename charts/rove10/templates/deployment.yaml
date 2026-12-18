@@ -69,9 +69,15 @@ spec:
           {{- end }}
           {{- if .Values.probes.readiness.enable }}
           readinessProbe:
+            {{- if .Values.probes.readiness.execCommand }}
+            exec:
+              command:
+                {{- toYaml .Values.probes.readiness.execCommand | nindent 16 }}
+            {{- else }}
             httpGet:
               path: {{ .Values.probes.readiness.path }}
               port: {{ .Values.deployment.port }}
+            {{- end }}
             initialDelaySeconds: {{ .Values.probes.readiness.initialDelaySeconds }}
             periodSeconds: {{ .Values.probes.readiness.periodSeconds }}
             timeoutSeconds: {{ .Values.probes.readiness.timeoutSeconds }}
